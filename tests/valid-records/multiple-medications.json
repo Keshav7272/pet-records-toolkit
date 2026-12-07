@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "pet": {
+    "name": "Pepper",
+    "species": "cat"
+  },
+  "metadata": {
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-02"
+  },
+  "health": {
+    "medications": [
+      {
+        "name": "Example tablet",
+        "doseAsPrescribed": "1 tablet",
+        "frequencyAsPrescribed": "twice daily",
+        "startDate": "2026-02-01",
+        "endDate": "2026-02-14"
+      },
+      {
+        "name": "Example ear drops",
+        "doseAsPrescribed": "2 drops per ear",
+        "frequencyAsPrescribed": "once daily"
+      },
+      {
+        "name": "Example supplement"
+      }
+    ]
+  }
+}

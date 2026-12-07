@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "pet": {
+    "name": "Pepper",
+    "species": "cat"
+  },
+  "metadata": {
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-02"
+  },
+  "identifiers": [
+    {
+      "type": "microchip",
+      "value": "999000000000003",
+      "registrationDate": "2024-13"
+    }
+  ]
+}

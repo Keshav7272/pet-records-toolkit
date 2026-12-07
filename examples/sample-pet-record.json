@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "pet": {
+    "name": "Biscuit",
+    "species": "dog",
+    "breed": "Labrador cross",
+    "dateOfBirth": "2021-04",
+    "dateOfBirthIsEstimated": true,
+    "sex": "female",
+    "neuterStatus": "neutered",
+    "colour": "Golden",
+    "distinguishingMarks": "White patch on chest",
+    "photo": {
+      "reference": "photos/biscuit-front.jpg",
+      "description": "Front view, taken outdoors"
+    }
+  },
+  "identifiers": [
+    {
+      "type": "microchip",
+      "value": "999000000000001",
+      "registry": "Example Pet Registry",
+      "registrationDate": "2021-07-02",
+      "notes": "Fictional test number"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "primary-owner",
+      "name": "Alex Example",
+      "phone": "+44 20 7946 0000",
+      "email": "alex@example.com",
+      "address": "1 Example Street, Exampletown"
+    },
+    {
+      "role": "emergency-contact",
+      "name": "Sam Example",
+      "relationship": "neighbour",
+      "phone": "+44 20 7946 0001"
+    }
+  ],
+  "veterinaryPractices": [
+    {
+      "clinicName": "Example Veterinary Clinic",
+      "professionalName": "Dr. Jordan Example",
+      "phone": "+44 20 7946 0002",
+      "email": "reception@example.org",
+      "address": "2 Example Road, Exampletown"
+    }
+  ],
+  "health": {
+    "vaccinations": [
+      {
+        "vaccine": "Example combination vaccine",
+        "dateGiven": "2025-05-10",
+        "validUntil": "2026-05-10",
+        "batchNumber": "EX-0001",
+        "administeredBy": "Example Veterinary Clinic",
+        "source": { "type": "vaccination-certificate" }
+      }
+    ],
+    "medications": [
+      {
+        "name": "Example joint supplement",
+        "doseAsPrescribed": "1 chew",
+        "frequencyAsPrescribed": "once daily with food",
+        "startDate": "2025-09",
+        "source": { "type": "medication-label" }
+      }
+    ],
+    "allergies": [
+      {
+        "substance": "Chicken",
+        "reaction": "Itchy skin reported by owner",
+        "source": { "type": "owner" }
+      }
+    ],
+    "medicalHistory": [
+      {
+        "description": "Ear infection, treated by the clinic",
+        "date": "2024-08",
+        "source": { "type": "veterinary-record" }
+      }
+    ],
+    "procedures": [
+      {
+        "name": "Spay",
+        "date": "2022",
+        "performedBy": "Example Veterinary Clinic",
+        "source": { "type": "shelter-or-rescue", "description": "Adoption paperwork" }
+      }
+    ]
+  },
+  "careInstructions": {
+    "feeding": "Two meals a day, morning and evening. No chicken.",
+    "exercise": "Two walks a day. Pulls on the lead near other dogs.",
+    "behaviour": "Friendly with people, nervous of loud noises.",
+    "specialCare": "Wipe ears dry after swimming.",
+    "emergencyInstructions": "Call the primary owner, then the clinic."
+  },
+  "metadata": {
+    "createdAt": "2025-01-15",
+    "updatedAt": "2026-11-30T10:00:00Z",
+    "source": { "type": "owner" }
+  }
+}

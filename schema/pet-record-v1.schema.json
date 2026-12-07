@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pet-records-toolkit:schema:pet-record:1",
+  "$comment": "Schema version 1.0.0. The $id identifies major version 1 and stays the same for every 1.x.y release.",
+  "title": "Pet Record",
+  "description": "An owner-friendly record of a pet's identity, contacts, veterinary details, health records and care instructions. Version 1. This is not an official veterinary standard. Omit any property whose value is unknown; never guess.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "pet",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "description": "Version of this schema the record was written for. Any 1.x.y version is valid against this schema.",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "examples": [
+        "1.0.0"
+      ]
+    },
+    "pet": {
+      "$ref": "#/$defs/pet"
+    },
+    "identifiers": {
+      "description": "Identification such as microchips or registration numbers. Optional; owners may leave this out.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "contacts": {
+      "description": "Owners and other people to contact about the pet.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contact"
+      }
+    },
+    "veterinaryPractices": {
+      "description": "Veterinary clinics or practices that care for the pet.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/veterinaryPractice"
+      }
+    },
+    "health": {
+      "$ref": "#/$defs/health"
+    },
+    "careInstructions": {
+      "$ref": "#/$defs/careInstructions"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "extensions": {
+      "description": "Data from other tools, grouped by namespace. Each key is a namespace in reverse-domain form that the extension's author controls, for example \"org.example.walkies\". Each value is an object whose contents this schema does not validate. Core fields can never be placed or overridden here.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "description": "Non-empty text.",
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "description": "ISO 8601 calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "format": "date"
+    },
+    "partialDate": {
+      "description": "ISO 8601 date at whatever precision is known: YYYY, YYYY-MM or YYYY-MM-DD.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ]
+    },
+    "timestamp": {
+      "description": "ISO 8601 date (YYYY-MM-DD), or an RFC 3339 date-time that includes a time zone: Z or an offset such as +05:30. Example: 2026-01-15T09:30:00Z. A date-time must use T between date and time.",
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt]"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ]
+    },
+    "source": {
+      "description": "Where a piece of information came from, where known.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "veterinary-record",
+            "vaccination-certificate",
+            "medication-label",
+            "previous-owner",
+            "shelter-or-rescue",
+            "breeder",
+            "other",
+            "unknown"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Optional detail, for example \"Vaccination card from the clinic\"."
+        }
+      }
+    },
+    "pet": {
+      "description": "Who the pet is. Only name and species are required.",
+      "type": "object",
+      "required": [
+        "name",
+        "species"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "species": {
+          "$ref": "#/$defs/text",
+          "description": "Species in plain words, for example \"dog\", \"cat\", \"rabbit\". Use \"unknown\" if not known.",
+          "examples": [
+            "dog",
+            "cat",
+            "rabbit",
+            "unknown"
+          ]
+        },
+        "breed": {
+          "$ref": "#/$defs/text",
+          "description": "Breed or mix as the owner knows it, for example \"Labrador cross\"."
+        },
+        "dateOfBirth": {
+          "$ref": "#/$defs/partialDate",
+          "description": "Known date of birth at the precision known (YYYY, YYYY-MM or YYYY-MM-DD)."
+        },
+        "dateOfBirthIsEstimated": {
+          "type": "boolean",
+          "description": "True when dateOfBirth is an estimate, for example for a rescue animal."
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "unknown"
+          ]
+        },
+        "neuterStatus": {
+          "type": "string",
+          "enum": [
+            "intact",
+            "neutered",
+            "unknown"
+          ],
+          "description": "Whether the pet has been spayed or neutered, if known."
+        },
+        "colour": {
+          "$ref": "#/$defs/text"
+        },
+        "distinguishingMarks": {
+          "$ref": "#/$defs/text"
+        },
+        "photo": {
+          "description": "Reference to a photograph kept outside this record. Images are never embedded.",
+          "type": "object",
+          "required": [
+            "reference"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reference": {
+              "type": "string",
+              "format": "uri-reference",
+              "minLength": 1,
+              "description": "A relative file path or URI, for example \"photos/front.jpg\"."
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "identifier": {
+      "description": "One form of identification.",
+      "type": "object",
+      "required": [
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "microchip",
+            "tattoo",
+            "registration-number",
+            "other"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/text",
+          "description": "The number or code exactly as recorded. Not checked for a particular length because older and non-ISO chips vary."
+        },
+        "registry": {
+          "$ref": "#/$defs/text",
+          "description": "Name of the database or registry where the identifier is registered."
+        },
+        "registrationDate": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "phone": {
+      "$ref": "#/$defs/text",
+      "description": "Telephone number as written, preferably with country code."
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "address": {
+      "$ref": "#/$defs/text",
+      "description": "Postal address as free text."
+    },
+    "contact": {
+      "description": "A person connected to the pet. Must include at least a name, phone or email.",
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "properties": {
+            "phone": {
+              "$ref": "#/$defs/phone"
+            }
+          },
+          "required": [
+            "phone"
+          ]
+        },
+        {
+          "properties": {
+            "email": {
+              "$ref": "#/$defs/email"
+            }
+          },
+          "required": [
+            "email"
+          ]
+        }
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "primary-owner",
+            "additional-contact",
+            "emergency-contact"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "relationship": {
+          "$ref": "#/$defs/text",
+          "description": "Optional, for example \"neighbour\" or \"pet sitter\"."
+        },
+        "phone": {
+          "$ref": "#/$defs/phone"
+        },
+        "email": {
+          "$ref": "#/$defs/email"
+        },
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "veterinaryPractice": {
+      "description": "A veterinary clinic or practice.",
+      "type": "object",
+      "required": [
+        "clinicName"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "clinicName": {
+          "$ref": "#/$defs/text"
+        },
+        "professionalName": {
+          "$ref": "#/$defs/text",
+          "description": "Name of a veterinary professional at the practice. Optional."
+        },
+        "phone": {
+          "$ref": "#/$defs/phone"
+        },
+        "email": {
+          "$ref": "#/$defs/email"
+        },
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "health": {
+      "description": "Health information exactly as recorded by the owner or copied from documents. Nothing here is a diagnosis, recommendation or status calculated by this format.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vaccinations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vaccination"
+          }
+        },
+        "medications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/medication"
+          }
+        },
+        "allergies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergy"
+          }
+        },
+        "medicalHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/historyEntry"
+          }
+        },
+        "procedures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/procedure"
+          }
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "vaccination": {
+      "description": "A vaccination as recorded. There is deliberately no 'status' or 'up to date' field.",
+      "type": "object",
+      "required": [
+        "vaccine"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vaccine": {
+          "$ref": "#/$defs/text",
+          "description": "Vaccine or product name as written on the certificate."
+        },
+        "dateGiven": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "validUntil": {
+          "$ref": "#/$defs/date",
+          "description": "Expiry or due date exactly as stated on the certificate. Never calculate this."
+        },
+        "batchNumber": {
+          "$ref": "#/$defs/text"
+        },
+        "administeredBy": {
+          "$ref": "#/$defs/text"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "medication": {
+      "description": "A medication as prescribed or labelled. Dose and frequency are copied as text, never calculated.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "doseAsPrescribed": {
+          "$ref": "#/$defs/text",
+          "description": "Dose exactly as on the prescription or label, including its unit, for example \"1 tablet\" or \"0.5 ml\"."
+        },
+        "frequencyAsPrescribed": {
+          "$ref": "#/$defs/text",
+          "description": "How often, exactly as prescribed, for example \"twice daily with food\"."
+        },
+        "startDate": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "endDate": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "prescribedBy": {
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "allergy": {
+      "description": "A known allergy or intolerance as reported.",
+      "type": "object",
+      "required": [
+        "substance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "substance": {
+          "$ref": "#/$defs/text"
+        },
+        "reaction": {
+          "$ref": "#/$defs/text"
+        },
+        "firstNoted": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "historyEntry": {
+      "description": "An entry in the pet's medical history, in the words of the record it came from.",
+      "type": "object",
+      "required": [
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "procedure": {
+      "description": "A procedure the pet has had, for example a surgery or dental treatment.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "performedBy": {
+          "$ref": "#/$defs/text"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "careInstructions": {
+      "description": "Day-to-day care written by the owner, for sitters, family or boarding staff.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "feeding": {
+          "$ref": "#/$defs/text"
+        },
+        "exercise": {
+          "$ref": "#/$defs/text"
+        },
+        "behaviour": {
+          "$ref": "#/$defs/text"
+        },
+        "specialCare": {
+          "$ref": "#/$defs/text"
+        },
+        "emergencyInstructions": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "metadata": {
+      "description": "Information about the record itself.",
+      "type": "object",
+      "required": [
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    }
+  }
+}

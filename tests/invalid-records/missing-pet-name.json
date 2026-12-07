@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "pet": {
+    "species": "cat"
+  },
+  "metadata": {
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-02"
+  }
+}

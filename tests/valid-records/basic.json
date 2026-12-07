@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "pet": {
+    "name": "Pepper",
+    "species": "cat",
+    "breed": "Domestic shorthair",
+    "dateOfBirth": "2020-06-01",
+    "sex": "male",
+    "neuterStatus": "neutered",
+    "colour": "Black"
+  },
+  "metadata": {
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-02"
+  },
+  "contacts": [
+    {
+      "role": "primary-owner",
+      "name": "Riley Example",
+      "phone": "+1 555 0100",
+      "email": "riley@example.com"
+    }
+  ],
+  "veterinaryPractices": [
+    {
+      "clinicName": "Example Animal Hospital",
+      "phone": "+1 555 0101"
+    }
+  ],
+  "health": {
+    "vaccinations": [
+      {
+        "vaccine": "Example feline vaccine",
+        "dateGiven": "2025-03-01"
+      }
+    ]
+  }
+}

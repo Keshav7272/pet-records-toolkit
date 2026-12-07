@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "pet": {
+    "name": "Pepper",
+    "species": "cat"
+  },
+  "metadata": {
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-02"
+  },
+  "health": {
+    "vaccinations": [
+      {
+        "vaccine": "Example vaccine A",
+        "dateGiven": "2023-03-01",
+        "validUntil": "2024-03-01"
+      },
+      {
+        "vaccine": "Example vaccine A",
+        "dateGiven": "2024-03-04",
+        "validUntil": "2025-03-04"
+      },
+      {
+        "vaccine": "Example vaccine B",
+        "dateGiven": "2024"
+      }
+    ]
+  }
+}
