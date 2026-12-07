@@ -10,6 +10,8 @@
   },
   "scripts": {
     "validate": "node tools/validator/validate.js",
+    "build:web": "node tools/build-web.js",
+    "check:web": "node tools/build-web.js --check",
     "test": "node --test"
   },
   "engines": {

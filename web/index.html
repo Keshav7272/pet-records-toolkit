@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No network: scripts and styles come only from this folder, and connections are blocked. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Pet Record Validator</title>
+  <meta name="description" content="Check a Pet Records Toolkit JSON file against schema version 1, entirely in your browser.">
+  <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor">Skip to the editor</a>
+
+  <header class="intro">
+    <h1>Pet Record Validator</h1>
+    <p class="lede">Check that a pet record follows the Pet Records Toolkit format, schema version 1. Paste the JSON or open a file, then validate it. Problems are listed with the exact field and how to fix it.</p>
+    <p class="privacy-note">Everything happens in this browser tab. Your record is not uploaded, stored or tracked, and it is forgotten when you clear the editor or close the page.</p>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-panel" aria-labelledby="editor-heading">
+      <h2 id="editor-heading" class="visually-hidden">Record</h2>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <button type="button" id="open-file" class="button button-quiet">Open a JSON file</button>
+          <input type="file" id="file-input" accept=".json,application/json" hidden>
+          <button type="button" id="clear" class="button button-quiet">Clear</button>
+        </div>
+        <div class="toolbar-row">
+          <label for="example-select">Example</label>
+          <select id="example-select"></select>
+          <button type="button" id="load-example" class="button button-quiet">Load example</button>
+        </div>
+      </div>
+
+      <label for="editor" class="editor-label">Record JSON</label>
+      <p id="editor-hint" class="hint">Paste a record here. Press Ctrl+Enter (or Cmd+Enter) to validate.</p>
+      <p id="file-status" class="hint file-status" aria-live="polite"></p>
+      <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+        aria-describedby="editor-hint file-status" placeholder='{ "schemaVersion": "1.0.0", "pet": { "name": "Pepper", "species": "cat" }, "metadata": { "createdAt": "2026-01-01", "updatedAt": "2026-01-01" } }'></textarea>
+
+      <div class="actions">
+        <button type="button" id="validate" class="button button-primary">Validate record</button>
+        <button type="button" id="download" class="button button-secondary" disabled aria-describedby="download-hint">Download JSON</button>
+        <p id="download-hint" class="hint">Available after a record validates. Downloads exactly what you checked.</p>
+      </div>
+    </section>
+
+    <section class="result-panel" aria-labelledby="result-heading">
+      <div id="result" class="result" data-state="idle">
+        <h2 id="result-heading" class="verdict" tabindex="-1">Not checked yet</h2>
+        <p id="result-summary" class="summary">Results appear here after you validate a record.</p>
+        <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+        <ol id="error-list" class="error-list" hidden></ol>
+        <button type="button" id="go-to-error" class="button button-quiet" hidden>Go to the problem in the editor</button>
+      </div>
+
+      <div class="scope">
+        <h2>What this checks</h2>
+        <p>The structure of the record: required fields, data types, dates, allowed values, unknown properties and extensions, against <code>pet-record-v1.schema.json</code>.</p>
+        <h2>What it does not check</h2>
+        <p>Whether the information is true, complete or medically correct. A valid record is well formed, not verified. It never changes your data or fills in missing values.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Pet Records Toolkit, schema version 1. Open source under the Apache License 2.0.</p>
+    <p>Maintained by Pet Passport.</p>
+  </footer>
+
+  <script src="pet-record-validator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

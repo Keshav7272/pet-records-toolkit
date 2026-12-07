@@ -16,8 +16,9 @@ Thank you for helping. This project aims to stay small, owner-friendly and hones
 2. Decide the version impact using the rules in [docs/data-model.md](docs/data-model.md#versioning). New optional fields are a minor change; anything that can invalidate an existing record is a major change.
 3. Update the schema, [docs/data-model.md](docs/data-model.md), the example, and add valid and invalid fixtures in `tests/`.
 4. Add an entry to [CHANGELOG.md](CHANGELOG.md).
-5. Run `npm test`. Both the bundled validator and the independent check must pass, and the schema must compile with Ajv `strictRequired` enabled.
-6. Add new invalid fixtures to `tests/expected-failures.js` with the keyword and path they should fail on.
+5. Rebuild the browser validator with `npm run build:web` and include the regenerated `web/pet-record-validator.js`.
+6. Run `npm test`. Both the bundled validator and the independent check must pass, and the schema must compile with Ajv `strictRequired` enabled.
+7. Add new invalid fixtures to `tests/expected-failures.js` with the keyword and path they should fail on.
 
 ## Licence of contributions
 

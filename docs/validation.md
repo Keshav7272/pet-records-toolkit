@@ -1,5 +1,7 @@
 # Validation
 
+To check a record without installing anything, open the browser validator, `web/index.html`. It uses the same schema and gives the same errors. See [browser-validator.md](browser-validator.md). The rest of this page covers the command-line and JavaScript validator.
+
 ## Requirements
 
 - Node.js 18 or newer.
